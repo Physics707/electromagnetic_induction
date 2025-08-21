@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Электромагнитная индукция | Урок физики</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        .question-container {
+            margin-bottom: 1.5rem;
+        }
+        .correct-answer {
+            background-color: #d1fae5; /* green-100 */
+        }
+        .wrong-answer {
+            background-color: #fee2e2; /* red-100 */
+        }
+        .fixed-nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+    </style>
+
+<script>
+  window.MathJax = {
+    tex: {
+      inlineMath: [['$', '$'], ['\\(', '\\)']],
+      displayMath: [['$$','$$'], ['\\[','\\]']],
+      processEscapes: true
+    }
+  };
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+</head>
+<body class="bg-gray-100 font-sans leading-normal tracking-normal">
+
+    <nav class="fixed-nav bg-purple-800 p-4 shadow-lg">
+        <div class="container mx-auto flex justify-center space-x-6 text-white text-lg font-semibold">
+            <a href="#тема" class="hover:text-purple-200 transition duration-300">Начало</a>
+            <a href="#цель" class="hover:text-purple-200 transition duration-300">Цель</a>
+            <a href="#теория" class="hover:text-purple-200 transition duration-300">Теория</a>
+            <a href="#видео" class="hover:text-purple-200 transition duration-300">Видео</a>
+            <a href="#задачи" class="hover:text-purple-200 transition duration-300">Задачи</a>
+            <a href="#выводы" class="hover:text-purple-200 transition duration-300">Выводы</a>
+            <a href="#рефлексия" class="hover:text-purple-200 transition duration-300">Рефлексия</a>
+            <a href="#тест" class="hover:text-purple-200 transition duration-300">Тест</a>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-4 md:p-8">
+        <header id="тема" class="text-center my-8 pt-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-purple-700">Электромагнитная индукция ⚡</h1>
+            <p class="text-xl md:text-2xl text-gray-600 mt-2">Урок физики для 9 класса</p>
+        </header>
+
+        ---
+
+        <section id="цель" class="bg-white shadow-lg rounded-lg p-6 mb-8">
+            <h2 class="text-3xl font-semibold text-purple-600 mb-4"><i class="fas fa-bullseye mr-3"></i>Цель урока</h2>
+            <ul class="list-disc list-inside text-lg text-gray-700">
+                <li>**Изучить** явление электромагнитной индукции.</li>
+                <li>**Понять** закон Фарадея и правило Ленца.</li>
+                <li>**Научиться** определять направление индукционного тока.</li>
+                <li>**Рассмотреть** практическое применение электромагнитной индукции.</li>
+            </ul>
+        </section>
+
+        ---
+
+        <section id="теория" class="bg-white shadow-lg rounded-lg p-6 mb-8">
+            <h2 class="text-3xl font-semibold text-purple-600 mb-4"><i class="fas fa-lightbulb mr-3"></i>Теория</h2>
+            <p class="text-lg text-gray-700 mb-4">
+                **Электромагнитная индукция** — это явление возникновения электрического тока в замкнутом проводящем контуре при изменении магнитного потока, пронизывающего этот контур. Это одно из важнейших открытий в физике, которое лежит в основе работы многих современных электрических устройств.
+            </p>
+
+            <h3 class="text-2xl font-medium text-purple-500 mb-3">Магнитный поток</h3>
+            <p class="text-lg text-gray-700 mb-4">
+                Для понимания электромагнитной индукции необходимо сначала разобраться с понятием **магнитного потока ($\Phi$)**. Магнитный поток через контур — это величина, характеризующая число линий магнитной индукции, пронизывающих площадь этого контура.
+                Математически магнитный поток определяется как:
+                <div class="text-center my-4">
+                    $$ \Phi = B S \cos \alpha $$
+                </div>
+                Где:
+                <ul class="list-disc list-inside text-lg text-gray-700 ml-4">
+                    <li>$ B $ — **модуль вектора магнитной индукции** (Тл - Тесла).</li>
+                    <li>$ S $ — **площадь контура** (м²).</li>
+                    <li>$ \alpha $ — **угол между вектором магнитной индукции и нормалью к плоскости контура**.</li>
+                </ul>
+                Единица измерения магнитного потока в СИ — **Вебер (Вб)**. ($1 \, \text{Вб} = 1 \, \text{Тл} \cdot \text{м}^2$)
+            </p>
+            
+
+            <h3 class="text-2xl font-medium text-purple-500 mb-3">Закон Фарадея (Закон электромагнитной индукции)</h3>
+            <p class="text-lg text-gray-700 mb-4">
+                **Майкл Фарадей** экспериментально установил, что величина индукционного тока зависит от скорости изменения магнитного потока.
+                Закон Фарадея гласит: **ЭДС индукции (Электродвижущая сила индукции), возникающая в замкнутом контуре, прямо пропорциональна скорости изменения магнитного потока, пронизывающего этот контур.**
+                <div class="text-center my-4">
+                    $$ \mathcal{E}_i = - \frac{\Delta \Phi}{\Delta t} $$
+                </div>
+                Где:
+                <ul class="list-disc list-inside text-lg text-gray-700 ml-4">
+                    <li>$ \mathcal{E}_i $ — **ЭДС индукции** (В - Вольт).</li>
+                    <li>$ \Delta \Phi $ — **изменение магнитного потока** (Вб).</li>
+                    <li>$ \Delta t $ — **промежуток времени**, за который произошло изменение (с).</li>
+                </ul>
+                Знак "минус" в формуле указывает на **правило Ленца**.
+            </p>
+
+            <h3 class="text-2xl font-medium text-purple-500 mb-3">Правило Ленца</h3>
+            <p class="text-lg text-gray-700 mb-4">
+                Правило Ленца определяет **направление индукционного тока**. Оно гласит:
+                **Индукционный ток в замкнутом контуре имеет такое направление, что создаваемый им магнитный поток препятствует изменению магнитного потока, вызвавшего этот ток.**
+                Проще говоря, индукционный ток всегда пытается "сопротивляться" изменению магнитного потока.
+            </p>
+            <p class="text-lg text-gray-700 mb-4">
+                **Примеры применения правила Ленца:**
+                <ul class="list-disc list-inside text-lg text-gray-700 ml-4">
+                    <li>Если магнит приближается к контуру, увеличивая поток, индукционный ток создает поле, отталкивающее магнит.</li>
+                    <li>Если магнит удаляется от контура, уменьшая поток, индукционный ток создает поле, притягивающее магнит.</li>
+                </ul>
+            </p>
+
+            <h3 class="text-2xl font-medium text-purple-500 mb-3">Способы возникновения индукционного тока</h3>
+            <p class="text-lg text-gray-700">
+                Индукционный ток может возникнуть при:
+                <ul class="list-disc list-inside text-lg text-gray-700 ml-4">
+                    <li>Изменении индукции магнитного поля ($B$).</li>
+                    <li>Изменении площади контура ($S$), пронизываемой магнитным полем.</li>
+                    <li>Изменении ориентации контура относительно магнитного поля ($\cos \alpha$).</li>
+                    <li>Движении проводника в магнитном поле (когда проводник пересекает линии магнитной индукции).</li>
+                </ul>
+            </p>
+
+            <h3 class="text-2xl font-medium text-purple-500 mb-3">Историческая справка</h3>
+            <p class="text-lg text-gray-700">
+                Явление электромагнитной индукции было открыто <strong class="text-purple-700">Майклом Фарадеем</strong> в 1831 году. Это открытие стало одним из величайших в истории физики, так как оно показало глубокую взаимосвязь между электричеством и магнетизмом и открыло путь к созданию электрических генераторов, трансформаторов и многих других устройств, без которых невозможно представить современную жизнь. Правило Ленца было сформулировано русским физиком <strong class="text-purple-700">Эмилием Ленцем</strong> в 1833 году.
+            </p>
+            
+        </section>
+
+        ---
+
+        <section id="видео" class="bg-white shadow-lg rounded-lg p-6 mb-8">
+            <h2 class="text-3xl font-semibold text-purple-600 mb-4"><i class="fas fa-video mr-3"></i>Видео по теме</h2>
+            <div class="aspect-w-16 aspect-h-9 relative" style="padding-bottom: 56.25%; height: 0; overflow: hidden;">
+                <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/YFEyxo7qNGw" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <p class="text-sm text-gray-500 mt-2">
+                *Замените "ваш_код_видео" на актуальный код видео из YouTube. Например, для видео с URL `https://www.youtube.com/watch?v=kYvMv3gU3x4` код видео будет `kYvMv3gU3x4`.*
+            </p>
+        </section>
+
+        ---
+
+        <section id="задачи" class="bg-white shadow-lg rounded-lg p-6 mb-8">
+            <h2 class="text-3xl font-semibold text-purple-600 mb-4"><i class="fas fa-calculator mr-3"></i>Решение задач</h2>
+
+            <h3 class="text-2xl font-medium text-purple-500 mb-3">Задача 1 (Решенная)</h3>
+            <div class="bg-gray-50 p-4 rounded-md mb-4 border border-gray-200">
+                <p class="text-lg text-gray-800 mb-2">
+                    **Условие:** Магнитный поток, пронизывающий замкнутый контур, изменился на 0.06 Вб за 0.02 с. Определите среднюю ЭДС индукции, возникшую в контуре.
+                </p>
+                <p class="text-lg text-gray-800 mb-2">
+                    **Решение:**
+                </p>
+                <p class="text-lg text-gray-700 ml-4">
+                    Дано:
+                    <ul class="list-disc list-inside text-lg text-gray-700 ml-8">
+                        <li>$ \Delta \Phi = 0.06 \, \text{Вб} $</li>
+                        <li>$ \Delta t = 0.02 \, \text{с} $</li>
+                    </ul>
+                    Найти: $ \mathcal{E}_i $
+                </p>
+                <p class="text-lg text-gray-700 ml-4 mb-2">
+                    Используем закон Фарадея для электромагнитной индукции: $ \mathcal{E}_i = - \frac{\Delta \Phi}{\Delta t} $
+                </p>
+                <p class="text-lg text-gray-700 ml-4">
+                    Подставляем значения:
+                    <div class="text-center my-2">
+                        $$ \mathcal{E}_i = - \frac{0.06 \, \text{Вб}}{0.02 \, \text{с}} = -3 \, \text{В} $$
+                    </div>
+                    Знак "минус" указывает на направление ЭДС в соответствии с правилом Ленца, по модулю ЭДС равна 3 В.
+                </p>
+                <p class="text-lg text-gray-800 font-semibold mt-2">
+                    **Ответ:** Средняя ЭДС индукции равна 3 В.
+                </p>
+            </div>
+
+            <h3 class="text-2xl font-medium text-purple-500 mb-3">Задача 2 (Для самостоятельного решения)</h3>
+            <div class="bg-gray-50 p-4 rounded-md mb-4 border border-gray-200">
+                <p class="text-lg text-gray-800">
+                    **Условие:** Какова площадь контура, если магнитный поток через него равен 0.5 Вб, а индукция магнитного поля, перпендикулярного контуру, составляет 2 Тл?
+                </p>
+                <p class="text-sm text-gray-600 italic mt-2">
+                    Вспомните формулу магнитного потока и учтите, что для перпендикулярного поля $\cos \alpha = 1$.
+                </p>
+            </div>
+
+            <h3 class="text-2xl font-medium text-purple-500 mb-3">Задача 3 (Для самостоятельного решения)</h3>
+            <div class="bg-gray-50 p-4 rounded-md mb-4 border border-gray-200">
+                <p class="text-lg text-gray-800">
+                    **Условие:** За какое время магнитный поток через контур, равный 0.04 Вб, уменьшится до нуля, если средняя ЭДС индукции, возникающая в контуре, равна 2 В?
+                </p>
+                <p class="text-sm text-gray-600 italic mt-2">
+                    Используйте закон Фарадея. Помните, что изменение потока будет $0 - 0.04 = -0.04$ Вб.
+                </p>
+            </div>
+
+            <h3 class="text-2xl font-medium text-purple-500 mb-3">Задача 4 (Повышенной сложности)</h3>
+            <div class="bg-gray-50 p-4 rounded-md mb-4 border border-gray-200">
+                <p class="text-lg text-gray-800 mb-2">
+                    **Условие:** Металлический стержень длиной 0.5 м движется со скоростью 4 м/с перпендикулярно линиям однородного магнитного поля индукцией 0.8 Тл. Определите ЭДС индукции, возникающую в стержне.
+                </p>
+                <p class="text-lg text-gray-800 mb-2">
+                    **Решение:**
+                </p>
+                <p class="text-lg text-gray-700 ml-4">
+                    Дано:
+                    <ul class="list-disc list-inside text-lg text-gray-700 ml-8">
+                        <li>$ l = 0.5 \, \text{м} $</li>
+                        <li>$ v = 4 \, \text{м/с} $</li>
+                        <li>$ B = 0.8 \, \text{Тл} $</li>
+                    </ul>
+                    Найти: $ \mathcal{E}_i $
+                </p>
+                <p class="text-lg text-gray-700 ml-4 mb-2">
+                    Для проводника, движущегося в магнитном поле перпендикулярно линиям индукции, ЭДС индукции можно найти по формуле:
+                    <div class="text-center my-2">
+                        $$ \mathcal{E}_i = B l v $$
+                    </div>
+                </p>
+                <p class="text-lg text-gray-700 ml-4">
+                    Подставляем значения:
+                    <div class="text-center my-2">
+                        $$ \mathcal{E}_i = 0.8 \, \text{Тл} \times 0.5 \, \text{м} \times 4 \, \text{м/с} = 1.6 \, \text{В} $$
+                    </div>
+                </p>
+                <p class="text-lg text-gray-800 font-semibold mt-2">
+                    **Ответ:** ЭДС индукции, возникающая в стержне, равна 1.6 В.
+                </p>
+            </div>
+        </section>
+
+        ---
+
+        <section id="выводы" class="bg-white shadow-lg rounded-lg p-6 mb-8">
+            <h2 class="text-3xl font-semibold text-purple-600 mb-4"><i class="fas fa-check-circle mr-3"></i>Выводы</h2>
+            <ul class="list-disc list-inside text-lg text-gray-700">
+                <li>**Электромагнитная индукция** — это процесс генерации электрического тока за счет изменения магнитного поля.</li>
+                <li>**Магнитный поток** ($\Phi$) — это мера количества магнитных линий, пронизывающих площадь контура.</li>
+                <li>**Закон Фарадея** связывает ЭДС индукции со скоростью изменения магнитного потока: $ \mathcal{E}_i = - \frac{\Delta \Phi}{\Delta t} $.</li>
+                <li>**Правило Ленца** определяет направление индукционного тока, который всегда препятствует изменению вызвавшего его магнитного потока.</li>
+                <li>Явление электромагнитной индукции лежит в основе работы **генераторов, трансформаторов** и многих других электротехнических устройств.</li>
+            </ul>
+        </section>
+
+        ---
+
+        <section id="рефлексия" class="bg-white shadow-lg rounded-lg p-6 mb-8">
+            <h2 class="text-3xl font-semibold text-purple-600 mb-4"><i class="fas fa-brain mr-3"></i>Рефлексия</h2>
+            <p class="text-lg text-gray-700 mb-4">
+                Подумайте и ответьте на следующие вопросы:
+            </p>
+            <ul class="list-disc list-inside text-lg text-gray-700">
+                <li>Что нового вы узнали об электричестве и магнетизме?</li>
+                <li>Как правило Ленца помогает понять, почему индукционный ток возникает именно в таком направлении?</li>
+                <li>Какие устройства в повседневной жизни работают на основе электромагнитной индукции?</li>
+                <li>Какие вопросы у вас остались по этой теме?</li>
+            </ul>
+        </section>
+
+        ---
+
+        <section id="тест" class="bg-white shadow-lg rounded-lg p-6 mb-8">
+            <h2 class="text-3xl font-semibold text-purple-600 mb-4"><i class="fas fa-question-circle mr-3"></i>Тест</h2>
+            <form id="quizForm" class="text-lg text-gray-700">
+                <div class="question-container mb-6 p-4 border border-gray-200 rounded-md">
+                    <p class="font-medium mb-2">1. Что называется электромагнитной индукцией?</p>
+                    <label class="block mb-1"><input type="radio" name="q1" value="a" class="mr-2"> а) Возникновение магнитного поля вокруг проводника с током.</label>
+                    <label class="block mb-1"><input type="radio" name="q1" value="b" class="mr-2"> б) Возникновение электрического тока при изменении магнитного потока.</label>
+                    <label class="block mb-1"><input type="radio" name="q1" value="c" class="mr-2"> в) Взаимодействие магнитов.</label>
+                    <label class="block mb-1"><input type="radio" name="q1" value="d" class="mr-2"> г) Превращение электрической энергии в механическую.</label>
+                </div>
+
+                <div class="question-container mb-6 p-4 border border-gray-200 rounded-md">
+                    <p class="font-medium mb-2">2. В каких единицах измеряется магнитный поток в СИ?</p>
+                    <label class="block mb-1"><input type="radio" name="q2" value="a" class="mr-2"> а) Тесла (Тл)</label>
+                    <label class="block mb-1"><input type="radio" name="q2" value="b" class="mr-2"> б) Вебер (Вб)</label>
+                    <label class="block mb-1"><input type="radio" name="q2" value="c" class="mr-2"> в) Ампер (А)</label>
+                    <label class="block mb-1"><input type="radio" name="q2" value="d" class="mr-2"> г) Вольт (В)</label>
+                </div>
+
+                <div class="question-container mb-6 p-4 border border-gray-200 rounded-md">
+                    <p class="font-medium mb-2">3. Какое правило определяет направление индукционного тока?</p>
+                    <label class="block mb-1"><input type="radio" name="q3" value="a" class="mr-2"> а) Правило правой руки</label>
+                    <label class="block mb-1"><input type="radio" name="q3" value="b" class="mr-2"> б) Правило левой руки</label>
+                    <label class="block mb-1"><input type="radio" name="q3" value="c" class="mr-2"> в) Правило Ленца</label>
+                    <label class="block mb-1"><input type="radio" name="q3" value="d" class="mr-2"> г) Закон Ома</label>
+                </div>
+
+                <div class="question-container mb-6 p-4 border border-gray-200 rounded-md">
+                    <p class="font-medium mb-2">4. От чего зависит ЭДС индукции согласно закону Фарадея?</p>
+                    <label class="block mb-1"><input type="radio" name="q4" value="a" class="mr-2"> а) От сопротивления контура.</label>
+                    <label class="block mb-1"><input type="radio" name="q4" value="b" class="mr-2"> б) От скорости изменения магнитного потока.</label>
+                    <label class="block mb-1"><input type="radio" name="q4" value="c" class="mr-2"> в) От температуры проводника.</label>
+                    <label class="block mb-1"><input type="radio" name="q4" value="d" class="mr-2"> г) От длины проводника.</label>
+                </div>
+
+                <div class="question-container mb-6 p-4 border border-gray-200 rounded-md">
+                    <p class="font-medium mb-2">5. Что произойдет, если внести магнит в замкнутый проводящий контур?</p>
+                    <label class="block mb-1"><input type="radio" name="q5" value="a" class="mr-2"> а) Контур нагреется.</label>
+                    <label class="block mb-1"><input type="radio" name="q5" value="b" class="mr-2"> б) В контуре возникнет индукционный ток.</label>
+                    <label class="block mb-1"><input type="radio" name="q5" value="c" class="mr-2"> в) Контур станет магнитом.</label>
+                    <label class="block mb-1"><input type="radio" name="q5" value="d" class="mr-2"> г) Ничего не произойдет.</label>
+                </div>
+
+                <div class="question-container mb-6 p-4 border border-gray-200 rounded-md">
+                    <p class="font-medium mb-2">6. Магнитный поток через контур изменился на 0.05 Вб за 0.1 с. Какова ЭДС индукции?</p>
+                    <label class="block mb-1"><input type="radio" name="q6" value="a" class="mr-2"> а) 0.5 В</label>
+                    <label class="block mb-1"><input type="radio" name="q6" value="b" class="mr-2"> б) 0.005 В</label>
+                    <label class="block mb-1"><input type="radio" name="q6" value="c" class="mr-2"> в) 2 В</label>
+                    <label class="block mb-1"><input type="radio" name="q6" value="d" class="mr-2"> г) 5 В</label>
+                </div>
+
+                <div class="question-container mb-6 p-4 border border-gray-200 rounded-md">
+                    <p class="font-medium mb-2">7. Что из перечисленного НЕ является способом изменения магнитного потока через контур?</p>
+                    <label class="block mb-1"><input type="radio" name="q7" value="a" class="mr-2"> а) Изменение индукции магнитного поля.</label>
+                    <label class="block mb-1"><input type="radio" name="q7" value="b" class="mr-2"> б) Изменение температуры проводника.</label>
+                    <label class="block mb-1"><input type="radio" name="q7" value="c" class="mr-2"> в) Изменение площади контура.</label>
+                    <label class="block mb-1"><input type="radio" name="q7" value="d" class="mr-2"> г) Изменение ориентации контура в поле.</label>
+                </div>
+
+                <div class="question-container mb-6 p-4 border border-gray-200 rounded-md">
+                    <p class="font-medium mb-2">8. Какое устройство работает на принципе электромагнитной индукции?</p>
+                    <label class="block mb-1"><input type="radio" name="q8" value="a" class="mr-2"> а) Батарейка</label>
+                    <label class="block mb-1"><input type="radio" name="q8" value="b" class="mr-2"> б) Электрический генератор</label>
+                    <label class="block mb-1"><input type="radio" name="q8" value="c" class="mr-2"> в) Резистор</label>
+                    <label class="block mb-1"><input type="radio" name="q8" value="d" class="mr-2"> г) Конденсатор</label>
+                </div>
+
+                <div class="question-container mb-6 p-4 border border-gray-200 rounded-md">
+                    <p class="font-medium mb-2">9. Если индукционный ток создает магнитный поток, который УСИЛИВАЕТ внешний поток, то это противоречит:</p>
+                    <label class="block mb-1"><input type="radio" name="q9" value="a" class="mr-2"> а) Закону Ома</label>
+                    <label class="block mb-1"><input type="radio" name="q9" value="b" class="mr-2"> б) Закону Фарадея</label>
+                    <label class="block mb-1"><input type="radio" name="q9" value="c" class="mr-2"> в) Правилу Ленца</label>
+                    <label class="block mb-1"><input type="radio" name="q9" value="d" class="mr-2"> г) Закону Кулона</label>
+                </div>
+
+                <div class="question-container mb-6 p-4 border border-gray-200 rounded-md">
+                    <p class="font-medium mb-2">10. При движении проводника длиной 1 м со скоростью 5 м/с в магнитном поле индукцией 0.4 Тл (перпендикулярно полю) возникает ЭДС:</p>
+                    <label class="block mb-1"><input type="radio" name="q10" value="a" class="mr-2"> а) 20 В</label>
+                    <label class="block mb-1"><input type="radio" name="q10" value="b" class="mr-2"> б) 2 В</label>
+                    <label class="block mb-1"><input type="radio" name="q10" value="c" class="mr-2"> в) 0.2 В</label>
+                    <label class="block mb-1"><input type="radio" name="q10" value="d" class="mr-2"> г) 0.08 В</label>
+                </div>
+
+                <button type="button" onclick="checkQuiz()" class="bg-purple-500 hover:bg-purple-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                    Проверить ответы
+                </button>
+                <div id="quizResult" class="mt-4 text-xl font-semibold"></div>
+            </form>
+        </section>
+    </div>
+
+    <script>
+        const correctAnswers = {
+            q1: 'b',
+            q2: 'b',
+            q3: 'c',
+            q4: 'b',
+            q5: 'b',
+            q6: 'a',
+            q7: 'b',
+            q8: 'b',
+            q9: 'c',
+            q10: 'b'
+        };
+
+        function checkQuiz() {
+            let score = 0;
+            const quizForm = document.getElementById('quizForm');
+            const quizResult = document.getElementById('quizResult');
+            const questions = document.querySelectorAll('.question-container');
+
+            questions.forEach((question, index) => {
+                const questionName = `q${index + 1}`;
+                const selectedOption = quizForm.elements[questionName].value;
+                const correctAnswer = correctAnswers[questionName];
+
+                // Remove previous highlighting
+                const labels = question.querySelectorAll('label');
+                labels.forEach(label => {
+                    label.classList.remove('correct-answer', 'wrong-answer');
+                });
+
+                if (selectedOption === correctAnswer) {
+                    score++;
+                    // Highlight the chosen correct answer
+                    question.querySelector(`input[value="${selectedOption}"]`).parentNode.classList.add('correct-answer');
+                } else {
+                    // Highlight the chosen wrong answer
+                    if (selectedOption) { // Only if an option was selected
+                        question.querySelector(`input[value="${selectedOption}"]`).parentNode.classList.add('wrong-answer');
+                    }
+                    // Always highlight the correct answer
+                    question.querySelector(`input[value="${correctAnswer}"]`).parentNode.classList.add('correct-answer');
+                }
+            });
+
+            quizResult.innerHTML = `Ваш результат: ${score} из ${Object.keys(correctAnswers).length} вопросов.`;
+            quizResult.classList.add('text-purple-700');
+        }
+    </script>
+
+
+<script>
+  function renderBlockMarkdown() {
+    document.querySelectorAll('[data-md]').forEach(el => {
+      const md = el.textContent;
+      el.innerHTML = marked.parse(md);
+    });
+  }
+
+  function renderInlineMarkdown(root = document.body) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+
+    nodes.forEach(node => {
+      const txt = node.nodeValue;
+
+      if (/^\s*---\s*$/.test(txt)) {
+        const hr = document.createElement('hr');
+        node.parentNode.replaceChild(hr, node);
+        return;
+      }
+
+      const html = txt.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+      if (html !== txt) {
+        const span = document.createElement('span');
+        span.innerHTML = html;
+        node.parentNode.replaceChild(span, node);
+      }
+    });
+  }
+
+  async function renderAll() {
+    renderBlockMarkdown();
+    renderInlineMarkdown();
+    if (window.MathJax && MathJax.typesetPromise) {
+      await MathJax.typesetPromise();
+    } else if (window.MathJax && MathJax.typeset) {
+      MathJax.typeset();
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', renderAll);
+  } else {
+    renderAll();
+  }
+</script>
+
+</body>
+</html>
